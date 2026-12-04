@@ -14,7 +14,7 @@
   "dependencies": {
     "@ame-agent-chat/shared": "workspace:*",
     "@opencode-ai/sdk": "^1.18.14",
-    "hono": "^4.6.16",
+    "hono": "^4.13.16",
     "@hono/node-server": "^1.13.7"
   },
   "devDependencies": {
