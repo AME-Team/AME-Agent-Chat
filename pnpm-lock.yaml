@@ -31,13 +31,13 @@ importers:
         version: link:../shared
       '@hono/node-server':
         specifier: ^2.1.6
-        version: 2.1.11(hono@4.13.0)
+        version: 2.1.11(hono@4.13.16)
       '@opencode-ai/sdk':
         specifier: ^1.18.14
         version: 1.18.14
       hono:
-        specifier: ^4.6.16
-        version: 4.13.0
+        specifier: ^4.13.16
+        version: 4.13.16
     devDependencies:
       tsx:
         specifier: ^4.19.2
@@ -126,7 +126,7 @@ importers:
         version: link:../shared
       '@hono/node-server':
         specifier: ^2.1.6
-        version: 2.1.11(hono@4.13.0)
+        version: 2.1.11(hono@4.13.16)
       better-sqlite3:
         specifier: ^13.0.3
         version: 13.0.3
@@ -134,8 +134,8 @@ importers:
         specifier: ^0.38.3
         version: 0.38.4(@types/better-sqlite3@9.6.0)(@types/react@19.2.18)(better-sqlite3@13.0.3)(react@19.2.8)
       hono:
-        specifier: ^4.6.16
-        version: 4.13.0
+        specifier: ^4.13.16
+        version: 4.13.16
     devDependencies:
       '@types/better-sqlite3':
         specifier: ^9.6.0
@@ -2939,8 +2939,8 @@ packages:
     resolution: {integrity: sha512-Xwwo44whKBVCYoliBQwaPvtd/2tYFkRQtXDWj1nackaV2JPXx3L0+Jvd8/qCJ2p+ML0/XVkJ2q+Mr+UVdpJK5w==}
     engines: {node: '>=12.0.0'}
 
-  hono@4.13.0:
-    resolution: {integrity: sha512-jhunvfHWxd7J5EFfSgH4xsYJzSe/lfqbUCxiyyeaQasUsXeEHXtzVid+7EOGByc5JnFa23SSFL3Y2RV/z1T+eQ==}
+  hono@4.13.16:
+    resolution: {integrity: sha512-AOLOEhvrV+iH92xXCnFr/5+3KjPKcI3xP63XJtX5spAnkznPdHijlIsUTpi7/9EhWqrTCekw5c5zh1K+YsVw7A==}
     engines: {node: '>=16.9.0'}
 
   hookable@5.5.3:
@@ -5509,9 +5509,9 @@ snapshots:
       '@eslint/core': 0.17.0
       levn: 0.4.1
 
-  '@hono/node-server@2.1.11(hono@4.13.0)':
+  '@hono/node-server@2.1.11(hono@4.13.16)':
     dependencies:
-      hono: 4.13.0
+      hono: 4.13.16
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -7002,7 +7002,7 @@ snapshots:
 
   highlight.js@11.11.1: {}
 
-  hono@4.13.0: {}
+  hono@4.13.16: {}
 
   hookable@5.5.3: {}
 
