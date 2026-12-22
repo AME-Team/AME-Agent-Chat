@@ -39,7 +39,7 @@ pnpm -r --filter <pkg> <script>  # 個別パッケージ実行
 
 **注意**: 変更後は必ず `pnpm typecheck` / `pnpm lint` / `pnpm format:check` を実行して品質を担保すること。
 
-**pre-commit（Gate 1）前提**: Gate 1 は eslint/prettier を `node_modules/.bin` から直接起動するため、コミット前に `pnpm install` 済みであること。未導入時はフックが案内を出して失敗する。
+**pre-commit（静的解析）前提**: pre-commit は eslint/prettier を `node_modules/.bin` から直接起動するため、コミット前に `pnpm install` 済みであること。未導入時はフックが案内を出して失敗する。
 
 **Node バージョンの単一情報源**: `.node-version`（CI の実行バージョンをパッチ固定）。Node メジャー昇格時は `.node-version` / `package.json` の `engines.node` / `docker/Dockerfile` の `FROM node:*` を同時に更新する（CI が `.node-version` と Dockerfile のメジャー一致を検証）。
 
@@ -78,14 +78,11 @@ Frontend(51730)/Gatekeeper(58780) はホスト起動。コンテナは Agent Cor
 
 ## レビュー（AME AI Review System）
 
-- pre-commit（Gate 1）と PR（Gate 2）の二重品質ゲート。
-- PR で `/request-review` コメントで AI レビュー実行。
-- CI ラッパ（`review_command.yml` / `review_reply.yml`）は hub（`AME-Team/AME-AI-Review-System`）の移動メジャータグ `v0` を参照し、リリースごとに自動追随するため配布先での更新作業は不要。不変性が必要な場合のみ `ame-ai-reviewer init --ref v0.2.23` のようにリリースタグへ固定する（その場合は手作業の更新が必要）。
-- Gate 1 の wheel は `.pre-commit-config.yaml` に `#sha256=` 付きで固定する（現在 v0.2.23）。**CI ラッパと違い自動では追随しない**ため、`ame-ai-reviewer sync` で更新する。差分確認は `sync --check`（差分あり exit 1 / 判定不能 exit 2）。リリース直後は CI とローカルの版がずれ得る。
-- ラッパの `checks: read` は Gate 2 が PR の check runs を読むための権限（hub の Issue #140）。欠けると外部 CI ゲートが無言で無効化される。
-- `review_reply.yml` に前置 `if` は置かない（bot 自己除外・コマンド除外・`@ame-ai-reviewer` 宛て判定は upstream が `comment_user` / `comment_body` 入力に対して行う）。`review_command.yml` のジョブ `if`（PR 判定とコマンド判定）は維持する。
-- 詳細は `.ame-review/`・`.claude/skills/review-round/SKILL.md`。
-- 設定: `.ame-review/config.json`
+- AI レビューは常駐サーバ（`AME-Team/AME-AI-Review-System` v1.0）が実行する。リポジトリ側に設定・workflow・スキルは置かない。
+- PR 作成時（draft を除く）に自動でレビューが投稿される。再レビューは PR コメントに `/request-review` を投稿する。
+- 指摘スレッドへの返信には `@ame-ai-reviewer-server` を付けると、AI が最新の diff を確認して返答する。
+- 旧 pre-commit の AI レビューフック（Gate 1）と CI ラッパ（`review_command.yml` / `review_reply.yml`）は撤去済み。
+- 詳細は hub リポジトリの README / docs を参照。
 - **Python/Shell ソース導入時（S2・要件 #3.3.1）は、`.pre-commit-config.yaml` に ruff/mypy/shellcheck を再導入し、`.github/workflows/ci.yml` に該当ステップを追加すること。**
 
 ## テスト基盤
